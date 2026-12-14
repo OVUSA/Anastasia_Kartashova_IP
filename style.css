@@ -24,6 +24,7 @@ h3{font-size:22px;letter-spacing:-.015em;line-height:1.25;margin-bottom:12px}
 .nav ul{display:flex;gap:26px;list-style:none;padding:0}
 .nav ul a{text-decoration:none;font-size:14px;color:var(--muted);white-space:nowrap}
 .nav ul a:hover{color:var(--green-900)}
+.burger{display:none}
 /* buttons */
 .btn{display:inline-block;padding:14px 28px;border-radius:999px;background:var(--green-900);color:#fff;text-decoration:none;font-weight:600;text-align:center;transition:background .2s}
 .btn:hover{background:#0d4f33}
@@ -31,7 +32,7 @@ h3{font-size:22px;letter-spacing:-.015em;line-height:1.25;margin-bottom:12px}
 .btn.ghost:hover{background:var(--green-100)}
 .actions{display:flex;gap:12px;flex-wrap:wrap}
 /* hero */
-.hero{padding:64px 0 56px}
+.hero{padding:104px 0 72px}
 .hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:48px;align-items:start}
 .nb{white-space:nowrap}
 .hero h1{max-width:20ch;font-size:clamp(34px,5vw,56px);text-wrap:balance;margin-bottom:20px}
@@ -144,12 +145,19 @@ footer a{text-decoration:none}
 /* sticky call bar: phones only */
 .mbar{display:none}
 @media(max-width:900px){.steps,.audience{grid-template-columns:repeat(2,1fr)}.sources{grid-template-columns:1fr}.sources .chips{justify-content:flex-start}}
-@media(max-width:760px){:root{--nav-h:96px}
+@media(max-width:760px){
 body{padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom))}
 section{padding:64px 0}
-.nav .wrap{flex-wrap:wrap;align-content:center;padding:6px 16px 0}
-.nav nav{width:100%;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.nav nav::-webkit-scrollbar{display:none}
-.nav ul{gap:22px;white-space:nowrap;padding-bottom:8px}.nav ul a{font-size:15px}
+.burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;margin-right:-10px;padding:0 10px;background:none;border:0;cursor:pointer}
+.burger span{display:block;height:2px;border-radius:2px;background:var(--green-900);transition:transform .2s,opacity .2s}
+.nav.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav.open .burger span:nth-child(2){opacity:0}
+.nav.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nav nav{display:none;position:absolute;top:100%;left:0;right:0;padding:4px 16px 12px;background:var(--bg);border-bottom:1px solid rgba(0,0,0,.08);box-shadow:0 14px 24px rgba(0,0,0,.08)}
+.nav.open nav{display:block}
+.nav ul{flex-direction:column;gap:0}
+.nav ul li+li{border-top:1px solid rgba(0,0,0,.06)}
+.nav ul a{display:block;padding:16px 4px;font-size:18px;color:var(--text)}
 .brand{min-height:40px}
 .hero{padding:48px 0 44px}
 .hero-grid{grid-template-columns:1fr;gap:32px}
