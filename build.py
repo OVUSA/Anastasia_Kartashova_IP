@@ -195,18 +195,23 @@ def head(page: Page) -> str:
 def nav(page: Page) -> str:
     cfg = SITE["nav"]
     home = page.prefix  # "" on the home page: "#services" stays local
+    open_label = cfg.get("open_label", "Открыть меню")  # defaults keep the build alive if content.json lacks them
+    close_label = cfg.get("close_label", "Закрыть меню")
     links = "".join(f'<li><a href="{home}#{item["target"]}">{esc(item["label"])}</a></li>' for item in cfg["items"])
     return f'''<a class="skip" href="#main">К содержимому</a>
 <header class="nav"><div class="wrap"><a class="brand" href="{page.prefix or "./"}"><img src="{page.prefix}assets/mark-sm.png" alt="" width="34" height="34">{esc(SITE["brand"])}</a>
-<button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="{esc(cfg["open_label"])}" data-open="{esc(cfg["open_label"])}" data-close="{esc(cfg["close_label"])}"><span></span><span></span><span></span></button>
+<button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="{esc(open_label)}" data-open="{esc(open_label)}" data-close="{esc(close_label)}"><span></span><span></span><span></span></button>
 <nav id="menu" aria-label="{esc(cfg["aria"])}"><ul>{links}</ul></nav></div></header>{NAV_SCRIPT}{NAV_NOSCRIPT}'''
 
 
 def hero(page: Page) -> str:
     cfg = SITE["hero"]
+    chips = "".join(f'<li><a href="{service_url(s["slug"], page.prefix)}">{esc(s["chip"])}</a></li>'
+                    for s in SERVICES)
     return f'''<section class="hero" id="top"><div class="wrap hero-grid">
 <div class="hero-text"><h1>{headline(cfg["h1"])}</h1><p class="lead">{esc(cfg["lead"])}</p>
-<div class="actions"><a class="btn" href="#contact">{esc(cfg["cta"])}</a><a class="btn ghost" href="#services">{esc(cfg["cta2"])}</a></div></div>
+<div class="actions"><a class="btn" href="#contact">{esc(cfg["cta"])}</a><a class="btn ghost" href="#services">{esc(cfg["cta2"])}</a></div>
+<p class="chips-label">{esc(cfg["chips_label"])}</p><ul class="chips">{chips}</ul></div>
 <picture class="hero-logo"><source type="image/webp" srcset="assets/logo.webp"><img src="assets/logo.png" alt="{esc(cfg["logo_alt"])}" width="355" height="421" fetchpriority="high"></picture>
 </div></section>'''
 
