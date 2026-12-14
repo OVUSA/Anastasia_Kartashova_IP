@@ -319,7 +319,7 @@ def service_hero(page: Page, service: dict) -> str:
     facts_html = '<p class="facts">' + " · ".join(facts) + "</p>" if facts else ""
     return f'''<section class="page-hero" id="top"><div class="wrap">{breadcrumbs(page, service)}
 <h1>{headline(service["h1"])}</h1><p class="lead">{esc(service["intro"])}</p>{facts_html}
-<div class="actions"><a class="btn" href="#contact">{esc(SITE["hero"]["cta"])}</a><a class="btn ghost" href="{PHONE_HREF}">{esc(CONTACTS["phone"])}</a></div></div></section>'''
+<div class="actions"><a class="btn" href="#contact">{esc(SITE["hero"]["cta"])}</a></div></div></section>'''
 
 
 def service_details(service: dict) -> str:
