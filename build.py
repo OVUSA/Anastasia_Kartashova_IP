@@ -40,6 +40,25 @@ METRIKA_SNIPPET = (
 )
 
 
+# Phone menu: the burger toggles .open on the header; the menu closes after a link tap, Escape or an outside tap.
+NAV_SCRIPT = (
+    "<script>(function(){var h=document.querySelector('.nav'),b=h&&h.querySelector('.burger');if(!b)return;"
+    "function set(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',o);"
+    "b.setAttribute('aria-label',o?b.dataset.close:b.dataset.open)}"
+    "b.addEventListener('click',function(){set(!h.classList.contains('open'))});"
+    "h.addEventListener('click',function(e){if(e.target.closest('nav a'))set(false)});"
+    "document.addEventListener('click',function(e){if(!h.contains(e.target))set(false)});"
+    "document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})})();</script>"
+)
+# Without JS the burger cannot open, so show the links as a plain wrapped list instead.
+NAV_NOSCRIPT = (
+    "<noscript><style>.burger{display:none}.nav nav{display:block!important;position:static!important;"
+    "box-shadow:none!important;border:0!important;padding:0 0 8px!important;background:none!important}"
+    ".nav .wrap{flex-wrap:wrap}.nav ul{flex-direction:row!important;flex-wrap:wrap;gap:4px 18px!important}"
+    ".nav ul li+li{border:0!important}.nav ul a{padding:8px 0!important;font-size:15px!important}</style></noscript>"
+)
+
+
 def esc(text: str) -> str:
     """Escape text for HTML content and attribute values."""
     return html.escape(text)
@@ -179,7 +198,8 @@ def nav(page: Page) -> str:
     links = "".join(f'<li><a href="{home}#{item["target"]}">{esc(item["label"])}</a></li>' for item in cfg["items"])
     return f'''<a class="skip" href="#main">К содержимому</a>
 <header class="nav"><div class="wrap"><a class="brand" href="{page.prefix or "./"}"><img src="{page.prefix}assets/mark-sm.png" alt="" width="34" height="34">{esc(SITE["brand"])}</a>
-<nav aria-label="{esc(cfg["aria"])}"><ul>{links}</ul></nav></div></header>'''
+<button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="{esc(cfg["open_label"])}" data-open="{esc(cfg["open_label"])}" data-close="{esc(cfg["close_label"])}"><span></span><span></span><span></span></button>
+<nav id="menu" aria-label="{esc(cfg["aria"])}"><ul>{links}</ul></nav></div></header>{NAV_SCRIPT}{NAV_NOSCRIPT}'''
 
 
 def hero(page: Page) -> str:
