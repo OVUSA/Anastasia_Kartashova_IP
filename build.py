@@ -210,7 +210,6 @@ def hero(page: Page) -> str:
                     for s in SERVICES)
     return f'''<section class="hero" id="top"><div class="wrap hero-grid">
 <div class="hero-text"><h1>{headline(cfg["h1"])}</h1><p class="lead">{esc(cfg["lead"])}</p>
-<div class="actions"><a class="btn ghost" href="#services">{esc(cfg["cta2"])}</a></div>
 <p class="chips-label">{esc(cfg["chips_label"])}</p><ul class="chips">{chips}</ul></div>
 <picture class="hero-logo"><source type="image/webp" srcset="assets/logo.webp"><img src="assets/logo.png" alt="{esc(cfg["logo_alt"])}" width="355" height="421" fetchpriority="high"></picture>
 </div></section>'''
