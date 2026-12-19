@@ -40,11 +40,10 @@ h3{font-size:22px;letter-spacing:-.015em;line-height:1.25;margin-bottom:12px}
 .chips-label{margin:32px 0 10px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .hero-logo img{display:block;width:100%;max-width:320px;margin:0 auto}
 .chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.chips a,.chips.big li{display:inline-block;padding:8px 16px;border-radius:999px;background:var(--green-100);color:var(--green-900);text-decoration:none;font-size:15px;font-weight:600}
+.chips a{display:inline-block;padding:8px 16px;border-radius:999px;background:var(--green-100);color:var(--green-900);text-decoration:none;font-size:15px;font-weight:600}
 .chips a:hover{background:#d5e9d9}
 .hero .chips{gap:6px 8px}
 .hero .chips a{padding:5px 13px;font-size:13.5px;font-weight:500}
-.chips.big li{font-size:16px;padding:10px 18px;background:var(--card)}
 /* trust strip */
 .trust{padding:0 0 24px}
 .trust ul{list-style:none;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
@@ -62,6 +61,10 @@ h3{font-size:22px;letter-spacing:-.015em;line-height:1.25;margin-bottom:12px}
 /* service cards */
 .grid{display:grid;gap:20px;grid-template-columns:repeat(2,1fr)}
 .grid.feat .card:first-child{grid-column:1/-1}
+.panel{background:var(--green-900);border-radius:var(--r);padding:clamp(28px,5vw,56px)}
+.panel h2{color:#fff}
+.panel .section-lead{color:rgba(255,255,255,.82)}
+.panel .card h3 a:focus-visible::after{outline-color:#fff}
 .card{position:relative;background:var(--card);border-radius:var(--r);padding:36px;display:flex;flex-direction:column;align-items:flex-start;transition:transform .15s,box-shadow .15s}
 .card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(9,58,38,.12)}
 .card:hover .more{text-decoration:underline}
@@ -71,13 +74,6 @@ h3{font-size:22px;letter-spacing:-.015em;line-height:1.25;margin-bottom:12px}
 .card p{color:var(--muted);margin-bottom:20px}
 .card .more{margin-top:auto;font-weight:600;color:var(--green-900);text-decoration:none}
 .card .more:hover{text-decoration:underline}
-.card.dark{background:var(--green-900);color:#fff}
-.card.dark h3,.card.dark .more{color:#fff}
-.card.dark p{color:rgba(255,255,255,.82)}
-/* data sources */
-.sources{display:grid;gap:32px;grid-template-columns:1fr 1fr;align-items:center}
-.sources h2{margin-bottom:16px}
-.sources .chips{justify-content:flex-start}
 /* process steps */
 .steps{list-style:none;padding:0;display:grid;gap:16px;grid-template-columns:repeat(4,1fr);counter-reset:step}
 .steps li{background:var(--card);border-radius:24px;padding:28px 24px;counter-increment:step}
@@ -89,10 +85,12 @@ h3{font-size:22px;letter-spacing:-.015em;line-height:1.25;margin-bottom:12px}
 .audience h3{font-size:19px}
 .audience p{font-size:16px}
 /* excel strip: the small training mention */
-.strip{display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--green-100);border-radius:var(--r);padding:32px 40px}
-.strip h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:8px}
-.strip p{color:var(--green-900);max-width:40em}
-.strip .btn{flex-shrink:0}
+.strip{display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--green-900);border-radius:var(--r);padding:32px 40px}
+.strip h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:8px;color:#fff}
+.strip p{color:rgba(255,255,255,.82);max-width:40em}
+.strip .btn{flex-shrink:0;background:#fff;color:var(--green-900)}
+.strip .btn:hover{background:var(--green-100)}
+.strip .btn:focus-visible{outline-color:#fff}
 /* topics */
 .cases{list-style:none;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .case{background:var(--green-100);border-radius:20px;padding:26px 28px;font-weight:600;color:var(--green-900);line-height:1.35}
@@ -121,12 +119,10 @@ section.plain{padding-top:24px}
 .ticks{list-style:none;padding:0;display:grid;gap:12px}
 .ticks li{padding-left:28px;position:relative}
 .ticks li:before{content:"";position:absolute;left:0;top:.6em;width:10px;height:10px;border-radius:50%;background:var(--green-600)}
-.cta-band{background:var(--green-900);color:#fff;border-radius:var(--r);padding:44px;text-align:center}
-.cta-band h2{color:#fff;margin-bottom:12px}
-.cta-band p{color:rgba(255,255,255,.85);max-width:36em;margin:0 auto}
 /* contact + footer */
 .contact{text-align:center;background:var(--card);color:var(--text);border-radius:var(--r);padding:36px 28px 26px;max-width:540px;margin:0 auto;box-shadow:0 1px 2px rgba(0,0,0,.03),0 18px 40px -22px rgba(9,58,38,.22)}
 .contact h2{color:var(--green-900);font-size:clamp(22px,2.6vw,28px);margin-bottom:20px}
+.contact .intro{color:var(--muted);font-size:15px;max-width:30em;margin:-8px auto 20px}
 .cform{max-width:400px;margin:0 auto;text-align:left;display:grid;gap:12px}
 .cform label{display:grid;gap:5px;font-size:13px;font-weight:600;color:var(--green-900)}
 .cform input,.cform textarea{font:inherit;font-size:16px;font-weight:400;color:var(--text);background:#f4f9f5;border:1px solid rgba(9,58,38,.12);border-radius:12px;padding:10px 14px;min-height:44px;width:100%;transition:border-color .2s,box-shadow .2s,background .2s}
@@ -147,7 +143,7 @@ footer p+p{margin-top:6px}
 footer a{text-decoration:none}
 /* sticky call bar: phones only */
 .mbar{display:none}
-@media(max-width:900px){.steps,.audience{grid-template-columns:repeat(2,1fr)}.sources{grid-template-columns:1fr}.sources .chips{justify-content:flex-start}}
+@media(max-width:900px){.steps,.audience{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){
 body{padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom))}
 section{padding:64px 0}
@@ -168,12 +164,11 @@ section{padding:64px 0}
 .hero-logo img{max-width:140px;margin:0}
 .hero h1{max-width:none;margin-bottom:18px}
 .hero .lead{margin-bottom:32px}
-.hero .actions .btn,.page-hero .actions .btn{flex:1 1 100%}
+.hero .actions .btn{flex:1 1 100%}
 .two,.about,.grid{grid-template-columns:1fr}.two{gap:40px}.about{gap:32px}
 .card{padding:28px 24px}
 .steps,.audience{grid-template-columns:1fr}
 .strip{flex-direction:column;align-items:flex-start;padding:28px 24px}.strip .btn{width:100%}
-.cta-band{padding:32px 24px}
 .page-hero{padding:24px 0 32px}
 .mbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:15;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(248,248,246,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid rgba(0,0,0,.08);transform:translateY(100%);visibility:hidden;transition:transform .25s ease,visibility .25s}
 .mbar.show{transform:none;visibility:visible}

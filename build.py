@@ -210,7 +210,7 @@ def hero(page: Page) -> str:
                     for s in SERVICES)
     return f'''<section class="hero" id="top"><div class="wrap hero-grid">
 <div class="hero-text"><h1>{headline(cfg["h1"])}</h1><p class="lead">{esc(cfg["lead"])}</p>
-<div class="actions"><a class="btn" href="#contact">{esc(cfg["cta"])}</a><a class="btn ghost" href="#services">{esc(cfg["cta2"])}</a></div>
+<div class="actions"><a class="btn ghost" href="#services">{esc(cfg["cta2"])}</a></div>
 <p class="chips-label">{esc(cfg["chips_label"])}</p><ul class="chips">{chips}</ul></div>
 <picture class="hero-logo"><source type="image/webp" srcset="assets/logo.webp"><img src="assets/logo.png" alt="{esc(cfg["logo_alt"])}" width="355" height="421" fetchpriority="high"></picture>
 </div></section>'''
@@ -229,25 +229,19 @@ def quote() -> str:
 <figcaption><span aria-hidden="true">{esc(cfg["mark"])} </span>{esc(cfg["author"])}</figcaption></figure></div></section>'''
 
 
-def service_card(service: dict, prefix: str, dark: bool) -> str:
+def service_card(service: dict, prefix: str) -> str:
     href = service_url(service["slug"], prefix)
-    css = "card dark" if dark else "card"
     # One link per card: its ::after stretches over the whole card (see .card h3 a::after), so a click anywhere opens the page.
-    return (f'<article class="{css}"><h3><a href="{href}">{esc(service["title"])}</a></h3>'
+    return (f'<article class="card"><h3><a href="{href}">{esc(service["title"])}</a></h3>'
             f'<p>{esc(service["card_text"])}</p><span class="more" aria-hidden="true">{esc(UI["more"])} →</span></article>')
 
 
 def services_section(page: Page) -> str:
     items = analytics_services()
-    cards = "".join(service_card(s, page.prefix, dark=(i == 0)) for i, s in enumerate(items))
+    cards = "".join(service_card(s, page.prefix) for s in items)
     feat = " feat" if len(items) % 2 else ""  # odd count: the first card spans the full row
-    return section("services", f'<h2>{esc(SITE["services_title"])}</h2><p class="section-lead muted">{esc(SITE["services_intro"])}</p><div class="grid{feat}">{cards}</div>')
-
-
-def sources_section() -> str:
-    cfg = SITE["sources"]
-    chips = "".join(f"<li>{esc(i)}</li>" for i in cfg["items"])
-    return section("data", f'<div class="sources"><div><h2>{esc(cfg["title"])}</h2><p class="muted">{esc(cfg["text"])}</p></div><ul class="chips big">{chips}</ul></div>', tight=True)
+    # Service #1 sits in a green panel; the cards inside stay white.
+    return section("services", f'<div class="panel"><h2>{esc(SITE["services_title"])}</h2><p class="section-lead">{esc(SITE["services_intro"])}</p><div class="grid{feat}">{cards}</div></div>')
 
 
 def process_section(compact: bool = False) -> str:
@@ -309,8 +303,9 @@ def contact_form() -> str:
 
 def contact(page: Page) -> str:
     title = esc(SITE["form"]["title"])
+    intro = f'<p class="intro">{esc(SITE["form"]["intro"])}</p>' if SITE["form"].get("intro") else ""
     form = contact_form().replace("{PREFIX}", page.prefix)
-    return section("contact", f'<div class="contact"><h2>{title}</h2>\n{form}\n</div>', tight=True)
+    return section("contact", f'<div class="contact"><h2>{title}</h2>{intro}\n{form}\n</div>', tight=True)
 
 
 def footer(page: Page) -> str:
@@ -346,8 +341,7 @@ def service_hero(page: Page, service: dict) -> str:
         facts.append(f'{esc(UI["turnaround_from"])} {esc(service["turnaround_from"])}')
     facts_html = '<p class="facts">' + " · ".join(facts) + "</p>" if facts else ""
     return f'''<section class="page-hero" id="top"><div class="wrap">{breadcrumbs(page, service)}
-<h1>{headline(service["h1"])}</h1><p class="lead">{esc(service["intro"])}</p>{facts_html}
-<div class="actions"><a class="btn" href="#contact">{esc(SITE["hero"]["cta"])}</a></div></div></section>'''
+<h1>{headline(service["h1"])}</h1><p class="lead">{esc(service["intro"])}</p>{facts_html}</div></section>'''
 
 
 def service_details(service: dict) -> str:
@@ -372,10 +366,6 @@ def service_faq(service: dict) -> str:
     return section("faq", faq_block(service["faq"], UI["faq_title"]), tight=True)
 
 
-def cta_band() -> str:
-    return section("", f'<div class="cta-band"><h2>{esc(UI["contact_cta_title"])}</h2><p>{esc(UI["contact_cta_text"])}</p></div>', tight=True)
-
-
 # ---------- pages ----------
 def layout(page: Page) -> str:
     return (head(page) + "<body>" + nav(page) + f'<main id="main">{page.body}</main>'
@@ -384,8 +374,8 @@ def layout(page: Page) -> str:
 
 def home_page() -> Page:
     stub = Page("", SITE["title"], SITE["description"], "", [])
-    body = (hero(stub) + trust() + quote() + services_section(stub) + sources_section() + process_section()
-            + audience_section() + excel_strip(stub) + about()
+    body = (hero(stub) + trust() + quote() + services_section(stub) + excel_strip(stub) + process_section()
+            + audience_section() + about()
             + section("faq", faq_block(SITE["faq"], SITE["faq_title"]), tight=True) + contact(stub))
     graph = [business_ld(), {"@type": "WebSite", "name": SITE["brand"], "url": BASE_URL, "inLanguage": "ru"},
              faq_ld(SITE["faq"])]
@@ -395,8 +385,8 @@ def home_page() -> Page:
 def service_page(service: dict) -> Page:
     stub = Page(service["slug"], service["seo_title"], service["seo_description"], "", [])
     body = (service_hero(stub, service) + service_details(service) + service_topics(service)
-            + process_section(compact=True) + service_needs(service) + service_faq(service)
-            + cta_band() + contact(stub))
+            + service_needs(service) + service_faq(service)
+            + contact(stub))
     graph = [business_ld(), service_ld(service), breadcrumb_ld(service), faq_ld(service["faq"])]
     return Page(service["slug"], service["seo_title"], service["seo_description"], body, graph)
 
